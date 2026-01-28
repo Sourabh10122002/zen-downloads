@@ -1,0 +1,3 @@
+#!/bin/bash
+DIR=$(cd "$(dirname "$0")"; pwd)
+/opt/homebrew/bin/node "$DIR/zendownloads.js" >> ~/user/projects/zen-downloads/zen-downloads.log 2>&1
