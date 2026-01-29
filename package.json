@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "bundle": "esbuild src/index.ts --bundle --platform=node --target=node23 --outfile=dist/zendownloads.js --external:fsevents",
-    "build:mac": "npm run bundle && cp dist/zendownloads.js ZenDownloads.app/Contents/MacOS/",
-    "build:win": "npm run bundle && pkg dist/zendownloads.js --output windows-dist/ZenDownloads.exe --targets node18-win-x64"
+    "bundle": "esbuild src/index.ts --bundle --platform=node --target=node23 --outfile=dist/zendownloads.cjs --external:fsevents",
+    "build:mac": "npm run bundle && cp dist/zendownloads.cjs ZenDownloads.app/Contents/MacOS/ && hdiutil create -volname ZenDownloads -srcfolder ZenDownloads.app -ov -format UDZO ZenDownloads.dmg",
+    "build:win": "npm run bundle && pkg dist/zendownloads.cjs --output windows-dist/ZenDownloads.exe --targets node18-win-x64"
   },
   "keywords": [],
   "author": "",
